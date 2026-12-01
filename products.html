@@ -4,15 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Productos y servicios | Kasvi</title>
+    <title>Productos y servicios de Kasvi</title>
+
     <meta
         name="description"
         content="Explora plantas, decoración, sustratos, kits y servicios de ambientación de Kasvi."
     >
 
+    <link rel="icon" type="image/png" href="images/kasvi-logo.png">
     <link rel="stylesheet" href="css/styles.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet"
@@ -21,6 +29,8 @@
     <style>
         .catalogo-page {
             margin: 0;
+            height: auto;
+            min-height: 100vh;
             background: #faf8f7;
             color: #35412c;
         }
@@ -29,6 +39,10 @@
         .catalogo-page *::before,
         .catalogo-page *::after {
             box-sizing: border-box;
+        }
+
+        .catalogo-page [hidden] {
+            display: none !important;
         }
 
         .catalogo-header {
@@ -91,7 +105,7 @@
         .catalogo-eyebrow {
             margin-bottom: 14px;
             font-size: 11px;
-            letter-spacing: 0.16em;
+            letter-spacing: .16em;
         }
 
         .catalogo-intro h1 {
@@ -112,6 +126,7 @@
             margin: auto;
             color: #626b62;
             font-size: 14px;
+            line-height: 1.8;
         }
 
         .catalogo-main {
@@ -119,6 +134,93 @@
             margin: auto;
             padding: 35px 24px 55px;
         }
+
+        /* Selector de plantas */
+
+        .planta-selector {
+            margin-bottom: 32px;
+            padding: 24px;
+            border: 1px solid #d8dfd2;
+            border-radius: 24px;
+            background: #e8eee2;
+        }
+
+        .planta-selector summary {
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .planta-selector summary small {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 400;
+            color: #626b62;
+        }
+
+        .planta-form {
+            margin-top: 24px;
+        }
+
+        .planta-preguntas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .planta-preguntas label {
+            display: grid;
+            align-content: start;
+            gap: 9px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .planta-preguntas select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5c7;
+            border-radius: 12px;
+            background: white;
+            color: #35412c;
+            font: inherit;
+        }
+
+        .planta-resultado {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #ccd5c7;
+        }
+
+        .planta-resultado h2 {
+            margin-bottom: 12px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 400;
+            font-size: 32px;
+            line-height: 1.2;
+        }
+
+        .planta-resultado > p {
+            margin: 12px 0 18px;
+            color: #626b62;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        #planta-tarjeta {
+            max-width: 360px;
+            margin: 18px 0;
+        }
+
+        .planta-resultado .planta-nota {
+            margin-top: 16px;
+            font-size: 11px;
+        }
+
+        /* Categorías y carrusel */
 
         .catalogo-filtros {
             display: flex;
@@ -168,6 +270,7 @@
         .catalogo-section-head p {
             color: #626b62;
             font-size: 13px;
+            line-height: 1.8;
         }
 
         .catalogo-controls {
@@ -192,7 +295,7 @@
         }
 
         .catalogo-controls button:disabled {
-            opacity: 0.35;
+            opacity: .35;
             cursor: default;
         }
 
@@ -216,6 +319,8 @@
             border: 1px solid #e1e5dc;
             border-radius: 22px;
             background: white;
+            animation: kasvi-aparecer .45s ease both;
+            transition: box-shadow .2s ease;
         }
 
         .catalogo-picture {
@@ -225,13 +330,21 @@
             aspect-ratio: 4 / 3;
             overflow: hidden;
             background:
-                radial-gradient(circle at 75% 25%, #ffffff99, transparent 55%),
+                radial-gradient(
+                    circle at 75% 25%,
+                    #ffffff99,
+                    transparent 55%
+                ),
                 #e7eee0;
         }
 
         .catalogo-item:nth-child(even) .catalogo-picture {
             background:
-                radial-gradient(circle at 75% 25%, #ffffff99, transparent 55%),
+                radial-gradient(
+                    circle at 75% 25%,
+                    #ffffff99,
+                    transparent 55%
+                ),
                 #f0dde3;
         }
 
@@ -252,7 +365,7 @@
 
         .catalogo-placeholder small {
             font-size: 11px;
-            letter-spacing: 0.08em;
+            letter-spacing: .08em;
         }
 
         .catalogo-picture img {
@@ -261,11 +374,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-
-        .catalogo-picture img[hidden],
-        .catalogo-placeholder[hidden] {
-            display: none;
+            transition: transform .4s ease;
         }
 
         .catalogo-item-body {
@@ -280,7 +389,7 @@
             margin-bottom: 8px;
             color: #ad4768;
             font-size: 10px;
-            letter-spacing: 0.07em;
+            letter-spacing: .07em;
             text-transform: uppercase;
         }
 
@@ -314,14 +423,17 @@
         }
 
         .catalogo-action {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
             padding: 10px 15px;
             border: none;
             border-radius: 24px;
             background: #35412c;
             color: white;
             font: inherit;
-            font-size: 11px;
+            font-size: 12px;
             text-decoration: none;
             cursor: pointer;
         }
@@ -355,6 +467,7 @@
             margin-bottom: 18px;
             color: #626b62;
             font-size: 13px;
+            line-height: 1.8;
         }
 
         .catalogo-disclaimer {
@@ -369,6 +482,45 @@
             margin-top: 12px;
             color: #426147;
             font-size: 12px;
+        }
+
+        .catalogo-footer {
+            padding: 22px;
+            background: #f2e5e9;
+            color: #626b62;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .catalogo-page a:focus-visible,
+        .catalogo-page button:focus-visible,
+        .catalogo-page select:focus-visible,
+        .catalogo-page summary:focus-visible,
+        .catalogo-track:focus-visible {
+            outline: 3px solid #ad4768;
+            outline-offset: 4px;
+        }
+
+        @keyframes kasvi-aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (hover: hover) {
+            .catalogo-item:hover {
+                box-shadow: 0 8px 24px #35412c12;
+            }
+
+            .catalogo-item:hover img {
+                transform: scale(1.045);
+            }
         }
 
         @media (max-width: 950px) {
@@ -410,14 +562,38 @@
             .catalogo-item {
                 flex-basis: 85%;
             }
+
+            .planta-preguntas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .catalogo-item {
+                animation: none;
+                transition: none;
+            }
+
+            .catalogo-picture img {
+                transition: none;
+            }
         }
     </style>
 </head>
 
 <body class="catalogo-page">
     <header class="catalogo-header">
-        <a class="catalogo-logo" href="index.html" aria-label="Kasvi, inicio">
-            <img src="images/kasvi-logo.png" alt="" width="62" height="50">
+        <a
+            class="catalogo-logo"
+            href="index.html"
+            aria-label="Kasvi, inicio"
+        >
+            <img
+                src="images/kasvi-logo.png"
+                alt=""
+                width="62"
+                height="50"
+            >
             <span>Kasvi</span>
         </a>
 
@@ -426,18 +602,25 @@
             <a href="nosotros.html">Conócenos</a>
             <a href="products.html" aria-current="page">Productos</a>
             <a href="contacto.html">Contacto</a>
+
             <a href="cart.html">
-                Carrito <span id="cart-count" class="cart-count">0</span>
+                Carrito
+                <span id="cart-count" class="cart-count">0</span>
             </a>
         </nav>
     </header>
 
     <main>
-        <section class="catalogo-intro" aria-labelledby="titulo-catalogo">
+        <section
+            class="catalogo-intro"
+            aria-labelledby="titulo-catalogo"
+        >
             <p class="catalogo-eyebrow">PRODUCTOS Y SERVICIOS</p>
+
             <h1 id="titulo-catalogo">
                 Todo para <em>tu rincón verde</em>
             </h1>
+
             <p>
                 Plantas, detalles y acompañamiento para dar vida
                 a tu hogar, oficina o negocio.
@@ -445,24 +628,145 @@
         </section>
 
         <div class="catalogo-main">
+            <details class="planta-selector">
+                <summary>
+                    Encuentra tu planta ideal 🌿
+                    <small>
+                        Tres preguntas para descubrir por dónde empezar.
+                    </small>
+                </summary>
+
+                <form id="planta-form" class="planta-form">
+                    <div class="planta-preguntas">
+                        <label for="planta-luz">
+                            1. ¿Qué luz recibe el lugar?
+
+                            <select id="planta-luz" required>
+                                <option value="">
+                                    Selecciona una opción
+                                </option>
+                                <option value="poca">
+                                    Poca luz natural
+                                </option>
+                                <option value="indirecta">
+                                    Luz abundante sin sol directo
+                                </option>
+                                <option value="sol">
+                                    Varias horas de sol directo
+                                </option>
+                                <option value="ninguna">
+                                    No recibe luz natural
+                                </option>
+                            </select>
+                        </label>
+
+                        <label for="planta-espacio">
+                            2. ¿Dónde quieres colocarla?
+
+                            <select id="planta-espacio" required>
+                                <option value="">
+                                    Selecciona una opción
+                                </option>
+                                <option value="pequeno">
+                                    Escritorio o repisa pequeña
+                                </option>
+                                <option value="amplio">
+                                    Rincón interior con espacio
+                                </option>
+                                <option value="exterior">
+                                    Patio o terraza exterior
+                                </option>
+                            </select>
+                        </label>
+
+                        <label for="planta-tiempo">
+                            3. ¿Cuánta atención prefieres dedicarle?
+
+                            <select id="planta-tiempo" required>
+                                <option value="">
+                                    Selecciona una opción
+                                </option>
+                                <option value="poco">
+                                    Prefiero cuidados sencillos
+                                </option>
+                                <option value="regular">
+                                    Puedo revisar sus necesidades con frecuencia
+                                </option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="catalogo-action">
+                        Descubrir mi opción →
+                    </button>
+                </form>
+
+                <section
+                    id="planta-resultado"
+                    class="planta-resultado"
+                    aria-labelledby="planta-titulo"
+                    hidden
+                >
+                    <h2 id="planta-titulo" tabindex="-1"></h2>
+
+                    <p id="planta-explicacion"></p>
+
+                    <div id="planta-tarjeta"></div>
+
+                    <a class="catalogo-action" href="contacto.html">
+                        Consultar mi espacio ↗
+                    </a>
+
+                    <p class="planta-nota">
+                        Orientación inicial según tus respuestas.
+                        Confirma la variedad, el tamaño y los cuidados
+                        con Kasvi antes de elegir.
+                    </p>
+                </section>
+            </details>
+
             <div
                 class="catalogo-filtros"
                 role="group"
                 aria-label="Filtrar por categoría"
             >
-                <button type="button" data-category="plantas" aria-pressed="true">
+                <button
+                    type="button"
+                    data-category="plantas"
+                    aria-pressed="true"
+                >
                     Plantas
                 </button>
-                <button type="button" data-category="decoracion" aria-pressed="false">
+
+                <button
+                    type="button"
+                    data-category="decoracion"
+                    aria-pressed="false"
+                >
                     Macetas y decoración
                 </button>
-                <button type="button" data-category="insumos" aria-pressed="false">
+
+                <button
+                    type="button"
+                    data-category="insumos"
+                    aria-pressed="false"
+                >
                     Sustratos y fertilizantes
                 </button>
-                <button type="button" data-category="kits" aria-pressed="false">
+
+                <button
+                    type="button"
+                    data-category="kits"
+                    aria-pressed="false"
+                >
                     Kits y regalos
                 </button>
-                <button type="button" data-category="servicios" aria-pressed="false">
+
+                <button
+                    type="button"
+                    data-category="servicios"
+                    aria-pressed="false"
+                >
                     Ambientación y asesoría
                 </button>
             </div>
@@ -480,14 +784,18 @@
                             id="anterior"
                             aria-label="Ver productos anteriores"
                             aria-controls="catalogo-track"
-                        >←</button>
+                        >
+                            ←
+                        </button>
 
                         <button
                             type="button"
                             id="siguiente"
                             aria-label="Ver productos siguientes"
                             aria-controls="catalogo-track"
-                        >→</button>
+                        >
+                            →
+                        </button>
                     </div>
                 </div>
 
@@ -499,37 +807,39 @@
                     tabindex="0"
                 ></div>
 
-                <p id="catalogo-status" class="catalogo-status" role="status"></p>
+                <p
+                    id="catalogo-status"
+                    class="catalogo-status"
+                    role="status"
+                ></p>
             </section>
 
             <section class="catalogo-help">
-                <h2>¿No sabes por dónde empezar?</h2>
+                <h2>¿Tu espacio necesita algo más?</h2>
+
                 <p>
-                    Cuéntanos cómo es tu espacio y qué necesitas.
-                    Podemos orientarte para elegir.
+                    Cuéntanos cómo es y qué te gustaría lograr.
+                    Podemos orientarte con una propuesta personal.
                 </p>
+
                 <a class="catalogo-action" href="contacto.html">
                     Pedir asesoría
                 </a>
             </section>
 
             <p class="catalogo-disclaimer">
-               Catalogo
+                Precios en pesos mexicanos. Disponibilidad por confirmar.
             </p>
         </div>
     </main>
 
-    <!-- Usamos el mismo carrito, con controles propios para este catálogo. -->
+    <footer class="catalogo-footer">
+        Kasvi  "Creamos espacios con vida."
+    </footer>
+
     <script src="js/store.js"></script>
 
     <script>
-        /*
-         * IMÁGENES:
-         * Pega el enlace directo entre las comillas de imagen.
-         * Ejemplo: imagen: "https://sitio.com/foto.jpg"
-         *
-         * Todos los productos y precios son ejemplos editables.
-         */
         const productosKasvi = [
             {
                 id: "snake",
@@ -547,7 +857,7 @@
                 etiqueta: "Interior",
                 descripcion: "Hojas decorativas para un rincón protagonista.",
                 precio: 260,
-                imagen: "https://i.pinimg.com/1200x/7e/38/ef/7e38ef4475a7cc6a889068599e53d706.jpg" 
+                imagen: "https://i.pinimg.com/1200x/7e/38/ef/7e38ef4475a7cc6a889068599e53d706.jpg"
             },
             {
                 id: "succulent",
@@ -556,7 +866,7 @@
                 etiqueta: "Suculentas",
                 descripcion: "Una pieza pequeña para decorar o regalar.",
                 precio: 85,
-                imagen: "https://i.pinimg.com/1200x/f6/8c/4b/f68c4b824eb854d504e4822965c4cd42.jpg" 
+                imagen: "https://i.pinimg.com/1200x/f6/8c/4b/f68c4b824eb854d504e4822965c4cd42.jpg"
             },
             {
                 id: "kasvi-lavanda",
@@ -565,7 +875,7 @@
                 etiqueta: "Aromáticas",
                 descripcion: "Una opción para integrar a tu proyecto de jardín.",
                 precio: 120,
-                imagen: "https://i.pinimg.com/736x/06/c4/49/06c449171d24045f29608e3858a1a238.jpg" 
+                imagen: "https://i.pinimg.com/736x/06/c4/49/06c449171d24045f29608e3858a1a238.jpg"
             },
             {
                 id: "kasvi-maceta",
@@ -574,7 +884,7 @@
                 etiqueta: "Macetas",
                 descripcion: "Presentación de ejemplo: una pieza de 15 cm, sin planta.",
                 precio: 160,
-                imagen: "https://i.pinimg.com/1200x/31/3d/c5/313dc53b34e0f2c49d8d55177c0c688e.jpg" 
+                imagen: "https://i.pinimg.com/1200x/31/3d/c5/313dc53b34e0f2c49d8d55177c0c688e.jpg"
             },
             {
                 id: "kasvi-base",
@@ -583,7 +893,7 @@
                 etiqueta: "Soportes",
                 descripcion: "Base decorativa de ejemplo. No incluye maceta ni planta.",
                 precio: 240,
-                imagen: "https://i.pinimg.com/1200x/18/a1/17/18a11740b03ce34786ff9398629ace80.jpg" 
+                imagen: "https://i.pinimg.com/1200x/18/a1/17/18a11740b03ce34786ff9398629ace80.jpg"
             },
             {
                 id: "kasvi-colgante",
@@ -592,7 +902,7 @@
                 etiqueta: "Decoración",
                 descripcion: "Soporte de ejemplo para maceta. Planta no incluida.",
                 precio: 180,
-                imagen: "https://i.pinimg.com/1200x/e8/96/3e/e8963ecc99fb8964d22294d8d7d4d0ed.jpg" 
+                imagen: "https://i.pinimg.com/1200x/e8/96/3e/e8963ecc99fb8964d22294d8d7d4d0ed.jpg"
             },
             {
                 id: "kasvi-sustrato",
@@ -601,7 +911,7 @@
                 etiqueta: "Sustratos",
                 descripcion: "Presentación de ejemplo: bolsa de 2 litros.",
                 precio: 65,
-                imagen: "https://i.pinimg.com/1200x/4c/2a/00/4c2a0044538aa13be9332f9ef103d876.jpg" 
+                imagen: "https://i.pinimg.com/1200x/4c/2a/00/4c2a0044538aa13be9332f9ef103d876.jpg"
             },
             {
                 id: "kasvi-abono",
@@ -610,7 +920,7 @@
                 etiqueta: "Abonos",
                 descripcion: "Presentación de ejemplo: bolsa de 1 kilogramo.",
                 precio: 75,
-                imagen: "https://i.pinimg.com/736x/a0/41/14/a04114c4baf8873ce96b34d2db8eee61.jpg" 
+                imagen: "https://i.pinimg.com/736x/a0/41/14/a04114c4baf8873ce96b34d2db8eee61.jpg"
             },
             {
                 id: "kasvi-fertilizante",
@@ -619,7 +929,7 @@
                 etiqueta: "Fertilizantes",
                 descripcion: "Presentación de ejemplo: envase de 250 mililitros.",
                 precio: 110,
-                imagen: "https://i.pinimg.com/736x/f7/85/b0/f785b028e1f50db9f9f7b52097fc2c69.jpg" 
+                imagen: "https://i.pinimg.com/736x/f7/85/b0/f785b028e1f50db9f9f7b52097fc2c69.jpg"
             },
             {
                 id: "kasvi-kit-inicio",
@@ -628,7 +938,7 @@
                 etiqueta: "Kit",
                 descripcion: "Propuesta de kit: planta pequeña, maceta y guía de cuidado.",
                 precio: 250,
-                imagen: "https://i.pinimg.com/736x/46/3e/09/463e09dac72190b3116fd3454fccb8f9.jpg" 
+                imagen: "https://i.pinimg.com/736x/46/3e/09/463e09dac72190b3116fd3454fccb8f9.jpg"
             },
             {
                 id: "kasvi-regalo",
@@ -637,7 +947,7 @@
                 etiqueta: "Regalo",
                 descripcion: "Propuesta: suculenta, maceta y tarjeta para dedicar.",
                 precio: 180,
-                imagen: "https://i.pinimg.com/736x/6c/6a/9a/6c6a9af06baae3ae6f926fc786d51409.jpg" 
+                imagen: "https://i.pinimg.com/736x/6c/6a/9a/6c6a9af06baae3ae6f926fc786d51409.jpg"
             },
             {
                 id: "kasvi-kit-jardin",
@@ -646,7 +956,7 @@
                 etiqueta: "Kit",
                 descripcion: "Propuesta: maceta, sustrato y herramientas pequeñas.",
                 precio: 320,
-                imagen: "https://i.pinimg.com/736x/4f/3f/40/4f3f4035e3d725032e20ab64edf432b8.jpg" 
+                imagen: "https://i.pinimg.com/736x/4f/3f/40/4f3f4035e3d725032e20ab64edf432b8.jpg"
             },
             {
                 id: "kasvi-asesoria",
@@ -655,7 +965,7 @@
                 etiqueta: "Asesoría",
                 descripcion: "Cuéntanos tus dudas para definir el alcance de la orientación.",
                 precio: null,
-                imagen: "https://i.pinimg.com/1200x/06/e9/2a/06e92ada799c52823c2e338c6c8d5b98.jpg" 
+                imagen: "https://i.pinimg.com/1200x/06/e9/2a/06e92ada799c52823c2e338c6c8d5b98.jpg"
             },
             {
                 id: "kasvi-residencial",
@@ -664,7 +974,7 @@
                 etiqueta: "Hogares",
                 descripcion: "Propuesta de plantas y distribución según tu espacio y estilo.",
                 precio: null,
-                imagen: "https://i.pinimg.com/736x/0e/0d/1c/0e0d1c0b154224a2c10118a2097df32d.jpg" 
+                imagen: "https://i.pinimg.com/736x/0e/0d/1c/0e0d1c0b154224a2c10118a2097df32d.jpg"
             },
             {
                 id: "kasvi-corporativo",
@@ -673,7 +983,7 @@
                 etiqueta: "Ambientación",
                 descripcion: "Consulta de diseño y mantenimiento de espacios con plantas.",
                 precio: null,
-                imagen: "https://i.pinimg.com/736x/af/d6/47/afd647be078b344cb2ac5c3c386fb684.jpg" 
+                imagen: "https://i.pinimg.com/736x/af/d6/47/afd647be078b344cb2ac5c3c386fb684.jpg"
             }
         ];
 
@@ -712,25 +1022,37 @@
 
         function actualizarCarrito() {
             const carrito = store ? store.getState() : {};
+
             const cantidad = Object.values(carrito).reduce(
-                (total, item) => total + item.quantity, 0
+                (total, item) => total + item.quantity,
+                0
             );
 
             document.getElementById("cart-count").textContent = cantidad;
 
-            pista.querySelectorAll("button[data-producto]").forEach(boton => {
-                const agregado = Boolean(carrito[boton.dataset.producto]);
-                boton.disabled = !store || !actions || agregado;
-                boton.textContent = agregado
-                    ? "En tu carrito"
-                    : "Agregar";
-            });
+            document.querySelectorAll("button[data-producto]")
+                .forEach(boton => {
+                    const agregado = Boolean(
+                        carrito[boton.dataset.producto]
+                    );
+
+                    boton.disabled = agregado;
+
+                    if (!store) boton.disabled = true;
+                    if (!actions) boton.disabled = true;
+
+                    boton.textContent = agregado
+                        ? "En tu carrito"
+                        : "Agregar";
+                });
         }
 
         function actualizarFlechas() {
             anterior.disabled = pista.scrollLeft <= 2;
+
             siguiente.disabled =
-                pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2;
+                pista.scrollLeft + pista.clientWidth >=
+                pista.scrollWidth - 2;
         }
 
         function crearTarjeta(producto) {
@@ -755,6 +1077,7 @@
 
             if (producto.imagen.trim()) {
                 const imagen = document.createElement("img");
+
                 imagen.alt = producto.nombre;
                 imagen.loading = "eager";
                 imagen.hidden = true;
@@ -809,6 +1132,7 @@
                 accion = document.createElement("a");
                 accion.href = "contacto.html";
                 accion.textContent = "Solicitar cotización";
+
                 accion.setAttribute(
                     "aria-label",
                     "Solicitar cotización: " + producto.nombre
@@ -818,13 +1142,15 @@
                 accion.type = "button";
                 accion.dataset.producto = producto.id;
                 accion.textContent = "Agregar";
+
                 accion.setAttribute(
                     "aria-label",
                     "Agregar " + producto.nombre + " al carrito"
                 );
 
                 accion.addEventListener("click", () => {
-                    if (!store || !actions) return;
+                    if (!store) return;
+                    if (!actions) return;
 
                     store.dispatch({
                         type: actions.ADD_ITEM,
@@ -832,8 +1158,9 @@
                             id: producto.id,
                             name: producto.nombre,
                             price: producto.precio,
-                            img: producto.imagen.trim() ||
-                                "images/kasvi-logo.png"
+                            img: producto.imagen.trim()
+                                ? producto.imagen.trim()
+                                : "images/kasvi-logo.png"
                         }
                     });
 
@@ -843,6 +1170,7 @@
             }
 
             accion.className = "catalogo-action";
+
             inferior.append(precio, accion);
             cuerpo.append(etiqueta, nombre, descripcion, inferior);
             tarjeta.append(foto, cuerpo);
@@ -852,7 +1180,9 @@
 
         function mostrarCategoria(categoria, anunciar = false) {
             categoriaActual = categoria;
+
             const datos = categoriasKasvi[categoria];
+
             const productos = productosKasvi.filter(
                 producto => producto.categoria === categoria
             );
@@ -872,13 +1202,14 @@
 
             pista.replaceChildren(...productos.map(crearTarjeta));
             pista.scrollLeft = 0;
+
             actualizarCarrito();
 
             estado.textContent = anunciar
                 ? productos.length + " opciones en " + datos.titulo + "."
                 : "";
 
-            if (!store || !actions) {
+            if (!(store && actions)) {
                 estado.textContent =
                     "El carrito no está disponible. Revisa que js/store.js esté guardado.";
             }
@@ -894,6 +1225,7 @@
 
         function desplazar(direccion) {
             const tarjeta = pista.querySelector(".catalogo-item");
+
             if (!tarjeta) return;
 
             const paso = tarjeta.getBoundingClientRect().width + 22;
@@ -908,7 +1240,13 @@
 
         anterior.addEventListener("click", () => desplazar(-1));
         siguiente.addEventListener("click", () => desplazar(1));
-        pista.addEventListener("scroll", actualizarFlechas, { passive: true });
+
+        pista.addEventListener(
+            "scroll",
+            actualizarFlechas,
+            { passive: true }
+        );
+
         window.addEventListener("resize", actualizarFlechas);
 
         if (store) {
@@ -916,6 +1254,106 @@
         }
 
         mostrarCategoria(categoriaActual);
+
+        /* Selector de plantas */
+
+        const quizForm = document.getElementById("planta-form");
+        const quizResultado = document.getElementById("planta-resultado");
+
+        quizForm.addEventListener("change", () => {
+            quizResultado.hidden = true;
+
+            document.getElementById("planta-tarjeta")
+                .replaceChildren();
+        });
+
+        quizForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            if (!quizForm.reportValidity()) return;
+
+            const luz = document.getElementById("planta-luz").value;
+
+            const espacio =
+                document.getElementById("planta-espacio").value;
+
+            const tiempo =
+                document.getElementById("planta-tiempo").value;
+
+            let id = "";
+            let explicacion = "";
+
+            if (luz === "ninguna") {
+                explicacion =
+                    "Antes de elegir una planta, revisemos cómo aportar luz al lugar. Podemos orientarte sobre otra ubicación o iluminación de cultivo.";
+
+            } else if (espacio === "exterior") {
+                if (luz === "sol") {
+                    id = "kasvi-lavanda";
+
+                    explicacion =
+                        "Tu patio soleado puede ser una opción para la lavanda. Es importante contar con buen drenaje y confirmar las condiciones del lugar.";
+                } else {
+                    explicacion =
+                        "Para un exterior sin varias horas de sol, conviene revisar la exposición, la lluvia y la temperatura antes de recomendar una variedad.";
+                }
+
+            } else if (luz === "poca") {
+                explicacion =
+                    "Conviene revisar qué tan poca luz recibe ese rincón. La tolerancia a la sombra no significa que una planta pueda vivir sin suficiente luz.";
+
+            } else if (luz === "sol") {
+                if (espacio === "pequeno") {
+                    id = "succulent";
+
+                    explicacion =
+                        "Una suculenta puede encajar en un espacio pequeño y luminoso. Como el surtido incluye distintas variedades, confirma cuál se adapta a ese sol y cómo aclimatarla.";
+                } else {
+                    explicacion =
+                        "El sol directo en interiores puede ser intenso. Cuéntanos cuántas horas recibe y en qué horario para elegir la variedad adecuada.";
+                }
+
+            } else if (
+                espacio === "amplio" &&
+                tiempo === "regular"
+            ) {
+                id = "calathea";
+
+                explicacion =
+                    "La calathea puede aportar follaje a un rincón con luz abundante e indirecta. Requiere atención a la humedad y al riego.";
+
+            } else {
+                id = "snake";
+
+                explicacion =
+                    "La sansevieria es una opción para un interior luminoso y una rutina de cuidados sencilla. Deja secar el sustrato entre riegos y confirma el tamaño disponible para tu espacio.";
+            }
+
+            const producto = productosKasvi.find(
+                item => item.id === id
+            );
+
+            document.getElementById("planta-titulo").textContent =
+                producto
+                    ? "Podrías empezar con " + producto.nombre
+                    : "Tu espacio merece una recomendación personal";
+
+            document.getElementById("planta-explicacion").textContent =
+                explicacion;
+
+            const destino = document.getElementById("planta-tarjeta");
+            destino.replaceChildren();
+
+            if (producto) {
+                destino.append(crearTarjeta(producto));
+            }
+
+            quizResultado.hidden = false;
+
+            actualizarCarrito();
+
+            document.getElementById("planta-titulo").focus();
+        });
     </script>
 </body>
 </html>

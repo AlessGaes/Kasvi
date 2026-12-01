@@ -4,11 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Contacto y asesoría | Kasvi</title>
+    <title>Contacto y asesoría — Kasvi</title>
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="images/kasvi-logo.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet"
@@ -109,6 +116,7 @@
             margin: auto;
             color: #626b62;
             font-size: 14px;
+            line-height: 1.8;
         }
 
         .contacto-layout {
@@ -205,6 +213,191 @@
             font-size: 11px;
         }
 
+        /* Opiniones */
+
+        .kasvi-reviews {
+            background: #f2e5e9;
+            padding: 55px 24px;
+        }
+
+        .kasvi-reviews-inner {
+            max-width: 1012px;
+            margin: auto;
+        }
+
+        .kasvi-reviews-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .kasvi-rating {
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .kasvi-rating strong {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .kasvi-rating strong span {
+            font-size: 22px;
+        }
+
+        .kasvi-stars {
+            color: #94651d;
+            letter-spacing: 3px;
+            font-size: 21px;
+        }
+
+        .kasvi-rating p,
+        .kasvi-example-note {
+            font-size: 12px;
+            color: #626b62;
+        }
+
+        .kasvi-review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .kasvi-review {
+            margin: 0;
+            padding: 26px;
+            border-radius: 22px;
+            background: white;
+        }
+
+        .kasvi-review blockquote {
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #626b62;
+        }
+
+        .kasvi-review figcaption {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .kasvi-review small {
+            display: block;
+            margin-top: 4px;
+            color: #626b62;
+            font-size: 11px;
+        }
+
+        .kasvi-example-note {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        /* Redes sociales */
+
+        .contacto-social {
+            max-width: 1012px;
+            margin: auto;
+            padding: 45px 24px;
+        }
+
+        .contacto-social h2 {
+            font-size: clamp(32px, 5vw, 44px);
+        }
+
+        .contacto-social p {
+            color: #626b62;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .contacto-social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .contacto-social-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 46px;
+            padding: 12px 22px;
+            background: white;
+            color: #35412c;
+            border: 1px solid #dce1d7;
+            border-radius: 28px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color .2s ease;
+        }
+
+        .contacto-social-links a:hover {
+            background: #efdce1;
+        }
+
+        .contacto-telefono {
+            color: #35412c;
+        }
+
+        .contacto-page a:focus-visible,
+        .contacto-page button:focus-visible,
+        .contacto-page input:focus-visible,
+        .contacto-page select:focus-visible,
+        .contacto-page textarea:focus-visible {
+            outline: 3px solid #b75073;
+            outline-offset: 4px;
+        }
+
+        /* Ubicación y mapa */
+
+        .kasvi-location {
+            max-width: 1012px;
+            margin: auto;
+            padding: 35px 24px 55px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .kasvi-location p {
+            color: #626b62;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .kasvi-location a {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 30px;
+            color: white;
+            background: #35412c;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .contacto-mapa {
+            width: 100%;
+            height: 360px;
+            border: 0;
+            border-radius: 24px;
+            display: block;
+            background: #e8eee2;
+        }
+
+        .kasvi-location .contacto-map-link {
+            margin-top: 16px;
+            background: transparent;
+            border: 1px solid #35412c;
+            color: #35412c;
+        }
+
         @media (max-width: 700px) {
             .contacto-header {
                 flex-direction: column;
@@ -222,40 +415,40 @@
                 gap: 30px;
                 padding: 35px 24px;
             }
-        }
-    
-        /* Opiniones ilustrativas y zona de atención */
-        .kasvi-reviews { background:#f2e5e9; padding:55px 24px; }
-        .kasvi-reviews-inner, .kasvi-location { max-width:1012px; margin:auto; }
-        .kasvi-reviews-heading { display:flex; justify-content:space-between; align-items:center; gap:28px; margin-bottom:28px; }
-        .kasvi-rating { text-align:center; flex-shrink:0; }
-        .kasvi-rating strong { font-family:"Cormorant Garamond",Georgia,serif; font-size:64px; font-weight:500; line-height:1; }
-        .kasvi-stars { color:#94651d; letter-spacing:3px; font-size:21px; }
-        .kasvi-rating p, .kasvi-example-note { font-size:12px; color:#626b62; }
-        .kasvi-review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-        .kasvi-review { margin:0; padding:26px; border-radius:22px; background:white; }
-        .kasvi-review blockquote { margin:16px 0; font-size:14px; line-height:1.8; color:#626b62; }
-        .kasvi-review figcaption { font-size:13px; font-weight:500; }
-        .kasvi-review small { display:block; margin-top:4px; color:#626b62; font-size:11px; }
-        .kasvi-example-note { margin-top:20px; line-height:1.8; }
-        .kasvi-location { padding:55px 24px; display:grid; grid-template-columns:1.2fr 0.8fr; gap:35px; align-items:center; }
-        .kasvi-location p { color:#626b62; font-size:14px; line-height:1.9; margin-bottom:20px; }
-        .kasvi-location a { display:inline-block; padding:13px 24px; border-radius:30px; color:white; background:#35412c; text-decoration:none; font-size:13px; }
-        .kasvi-location-card { padding:35px; background:#e8eee2; border-radius:45px 12px; text-align:center; }
-        .kasvi-location-card strong { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:48px; font-weight:400; }
-        .kasvi-location-card span { font-size:12px; letter-spacing:0.12em; }
-        @media(max-width:700px) {
-            .kasvi-reviews-heading { flex-direction:column; align-items:flex-start; }
-            .kasvi-review-grid, .kasvi-location { grid-template-columns:1fr; }
-            .kasvi-rating { text-align:left; }
+
+            .kasvi-reviews-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .kasvi-review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kasvi-rating {
+                text-align: left;
+            }
+
+            .contacto-mapa {
+                height: 280px;
+            }
         }
     </style>
 </head>
 
 <body class="contacto-page">
     <header class="contacto-header">
-        <a class="contacto-logo" href="index.html" aria-label="Kasvi, inicio">
-            <img src="images/kasvi-logo.png" alt="" width="62" height="50">
+        <a
+            class="contacto-logo"
+            href="index.html"
+            aria-label="Kasvi, inicio"
+        >
+            <img
+                src="images/kasvi-logo.png"
+                alt=""
+                width="62"
+                height="50"
+            >
             <span>Kasvi</span>
         </a>
 
@@ -264,8 +457,10 @@
             <a href="nosotros.html">Conócenos</a>
             <a href="products.html">Productos</a>
             <a href="contacto.html" aria-current="page">Contacto</a>
+
             <a href="cart.html">
-                Carrito <span id="cart-count" class="cart-count">0</span>
+                Carrito
+                <span id="cart-count" class="cart-count">0</span>
             </a>
         </nav>
     </header>
@@ -303,7 +498,7 @@
                     También puedes escribirnos directamente:
                     <br>
                     <a
-                        href="https://wa.me/527341597113"
+                        href="https://wa.me/527341291736"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
@@ -343,14 +538,18 @@
 
                 <div class="contacto-field">
                     <label for="motivo">¿En qué podemos ayudarte? *</label>
+
                     <select id="motivo" name="motivo" required>
                         <option value="">Selecciona una opción</option>
+
                         <option value="producto">
                             Duda sobre una planta o producto
                         </option>
+
                         <option value="cuidados">
                             Asesoría para cuidar mis plantas
                         </option>
+
                         <option value="ambientacion">
                             Consulta de ambientación
                         </option>
@@ -359,6 +558,7 @@
 
                 <div id="espacio-field" class="contacto-field" hidden>
                     <label for="espacio">Tipo de espacio *</label>
+
                     <select id="espacio" name="espacio" disabled>
                         <option value="">Selecciona una opción</option>
                         <option value="Hogar">Hogar</option>
@@ -369,6 +569,7 @@
 
                 <div class="contacto-field">
                     <label for="mensaje">Cuéntanos tu duda o proyecto *</label>
+
                     <textarea
                         id="mensaje"
                         name="mensaje"
@@ -393,7 +594,11 @@
                     Continuar en WhatsApp ↗
                 </button>
 
-                <p id="consulta-status" class="contacto-note" role="status"></p>
+                <p
+                    id="consulta-status"
+                    class="contacto-note"
+                    role="status"
+                ></p>
 
                 <noscript>
                     <p>
@@ -409,52 +614,186 @@
                 <div class="kasvi-reviews-heading">
                     <div>
                         <p class="contacto-eyebrow">EXPERIENCIAS CON KASVI</p>
-                        <h2 id="titulo-opiniones">Lo que opinan <em>nuestros clientes</em></h2>
-                    
+
+                        <h2 id="titulo-opiniones">
+                            Lo que opinan <em>nuestros clientes</em>
+                        </h2>
                     </div>
-                    <div class="kasvi-rating" aria-label="Calificación ilustrativa: 4.9 de 5, más de 100 opiniones de ejemplo">
-                        <strong>4.9<span style="font-size:22px"> / 5</span></strong>
+
+                    <div
+                        class="kasvi-rating"
+                        aria-label="Calificación ilustrativa de ejemplo: 4.9 de 5"
+                    >
+                        <strong>4.9<span> / 5</span></strong>
                         <div class="kasvi-stars" aria-hidden="true">★★★★★</div>
-                        <p>100+ opiniones </p>
+                        <p>100+ opiniones de ejemplo</p>
                     </div>
                 </div>
+
                 <div class="kasvi-review-grid">
                     <figure class="kasvi-review">
-                        <div class="kasvi-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-                        <blockquote>“Me orientaron para elegir una planta para mi sala y entender cómo cuidarla. La atención fue muy amable.”</blockquote>
-                        <figcaption>Regina A.<small>Opinión de clienta</small></figcaption>
+                        <div
+                            class="kasvi-stars"
+                            role="img"
+                            aria-label="5 de 5 estrellas"
+                        >
+                            ★★★★★
+                        </div>
+
+                        <blockquote>
+                            “Me orientaron para elegir una planta para mi
+                            sala y entender cómo cuidarla. La atención
+                            fue muy amable.”
+                        </blockquote>
+
+                        <figcaption>
+                            Marcos 9.
+                            <small>Opinión ilustrativa</small>
+                        </figcaption>
                     </figure>
+
                     <figure class="kasvi-review">
-                        <div class="kasvi-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-                        <blockquote>“Me gustó encontrar plantas y macetas en el mismo lugar. El conjunto quedó muy bonito en mi escritorio.”</blockquote>
-                        <figcaption>Xavier L.<small>Opinión ficticia de cliente</small></figcaption>
+                        <div
+                            class="kasvi-stars"
+                            role="img"
+                            aria-label="5 de 5 estrellas"
+                        >
+                            ★★★★★
+                        </div>
+
+                        <blockquote>
+                            “Me gustó encontrar plantas y macetas en el mismo
+                            lugar. El conjunto quedó muy bonito en mi
+                            escritorio, por cierto, el personal es muy atento y amable.”
+                        </blockquote>
+
+                        <figcaption>
+                            Xavier L.
+                            <small>Opinión ilustrativa</small>
+                        </figcaption>
                     </figure>
+
                     <figure class="kasvi-review">
-                        <div class="kasvi-stars" role="img" aria-label="4 de 5 estrellas">★★★★☆</div>
-                        <blockquote>“La asesoría me ayudó a aterrizar ideas para mi negocio. Me gustaría ver más opciones de macetas.”</blockquote>
-                        <figcaption>Mariana S.<small>Opinión de clienta</small></figcaption>
+                        <div
+                            class="kasvi-stars"
+                            role="img"
+                            aria-label="4 de 5 estrellas"
+                        >
+                            ★★★★☆
+                        </div>
+
+                        <blockquote>
+                            “La asesoría me ayudó a aterrizar ideas para
+                            mi negocio. Me gustaría ver más opciones
+                            de macetas.”
+                        </blockquote>
+
+                        <figcaption>
+                            Mariana S.
+                            <small>Opinión ilustrativa</small>
+                        </figcaption>
                     </figure>
                 </div>
-                <p class="kasvi-example-note">Calificaciones</p>
+
+                <p class="kasvi-example-note">
+                    Opiniones de nuestros clientes.
+                </p>
             </div>
+        </section>
+
+        <section class="contacto-social" aria-labelledby="titulo-redes">
+            <p class="contacto-eyebrow">SIGAMOS EN CONTACTO</p>
+
+            <h2 id="titulo-redes">
+                Más ideas para <em>tu rincón verde</em>
+            </h2>
+
+            <p>
+                Encuéntranos en redes o escríbenos para conversar
+                sobre tu espacio.
+            </p>
+
+            <nav
+                class="contacto-social-links"
+                aria-label="Redes sociales y WhatsApp"
+            >
+                <a
+                    href="https://www.facebook.com/share/1DwtNyaJRC/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Facebook ↗
+                </a>
+
+                <a
+                    href="https://www.instagram.com/kasvi_ambientalismo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram ↗
+                </a>
+
+                <a
+                    href="https://wa.me/527341291736"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp ↗
+                </a>
+            </nav>
+
+            
         </section>
 
         <section class="kasvi-location" aria-labelledby="titulo-ubicacion">
             <div>
                 <p class="contacto-eyebrow">CERCA DE TI</p>
-                <h2 id="titulo-ubicacion">Estamos en <em>Morelos</em></h2>
-                <p>Escríbenos para conocer nuestras opciones de atención y entrega.</p>
-                <a href="https://wa.me/527341597113?text=Hola%2C%20Kasvi.%20Quisiera%20conocer%20sus%20opciones%20de%20atenci%C3%B3n%20y%20entrega%20en%20Morelos." target="_blank" rel="noopener noreferrer">Consultar atención y entrega ↗</a>
+
+                <h2 id="titulo-ubicacion">
+                    Tu rincón verde en <em>Morelos</em>
+                </h2>
+
+                <p>
+                    <strong>
+                        Ubicación: Jojutla Centro, Morelos.
+                    </strong>
+                    <br>
+                    El mapa de la zona de referencia.
+                </p>
+
+                <a
+                    href="https://wa.me/527341291736?text=Hola%2C%20Kasvi.%20Quisiera%20consultar%20sus%20opciones%20de%20atenci%C3%B3n%20y%20entrega."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Consultar atención y entrega ↗
+                </a>
             </div>
-            <div class="kasvi-location-card">
-                <strong>Morelos</strong>
-                <span>ATENCIÓN Y ENTREGA</span>
+
+            <div>
+                <iframe
+                    class="contacto-mapa"
+                    title="Mapa de referencia de Jojutla Centro, Morelos"
+                    src="https://www.google.com/maps?q=Jojutla%20Centro%2C%20Morelos%2C%20Mexico&amp;output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                ></iframe>
+
+                <a
+                    class="contacto-map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Jojutla%20Centro%2C%20Morelos%2C%20Mexico"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Abrir zona de referencia en Google Maps ↗
+                </a>
             </div>
         </section>
     </main>
 
     <footer class="contacto-footer">
-        Kasvi 
+        Kasvi  "Creamos espacios con vida".
     </footer>
 
     <script src="js/store.js"></script>
@@ -465,7 +804,7 @@
         const motivo = document.getElementById("motivo");
         const espacioField = document.getElementById("espacio-field");
         const espacio = document.getElementById("espacio");
-        const status = document.getElementById("consulta-status");
+        const consultaStatus = document.getElementById("consulta-status");
 
         function actualizarEspacio() {
             const esAmbientacion = motivo.value === "ambientacion";
@@ -499,7 +838,8 @@
 
             if (!form.reportValidity()) return;
 
-            const motivoTexto = motivo.options[motivo.selectedIndex].text.trim();
+            const motivoTexto =
+                motivo.options[motivo.selectedIndex].text.trim();
 
             const lineas = [
                 "Hola, Kasvi. Quiero hacer una consulta.",
@@ -519,30 +859,39 @@
             lineas.push("", "Mensaje:", mensaje.value.trim());
 
             const enlace =
-                "https://wa.me/527341597113?text=" +
+                "https://wa.me/527341291736?text=" +
                 encodeURIComponent(lineas.join("\n"));
 
-            window.open(enlace, "_blank", "noopener,noreferrer");
+            window.open(
+                enlace,
+                "_blank",
+                "noopener,noreferrer"
+            );
 
-            status.replaceChildren();
+            consultaStatus.replaceChildren();
 
             const aviso = document.createElement("span");
+
             aviso.textContent =
                 "Si WhatsApp no se abrió, usa este enlace: ";
 
             const alternativa = document.createElement("a");
+
             alternativa.href = enlace;
             alternativa.target = "_blank";
             alternativa.rel = "noopener noreferrer";
             alternativa.textContent = "Abrir mi consulta en WhatsApp";
 
-            status.append(aviso, alternativa);
+            consultaStatus.append(aviso, alternativa);
         });
 
         ["nombre", "mensaje"].forEach(function (id) {
-            document.getElementById(id).addEventListener("input", function () {
-                this.setCustomValidity("");
-            });
+            document.getElementById(id).addEventListener(
+                "input",
+                function () {
+                    this.setCustomValidity("");
+                }
+            );
         });
     </script>
 </body>

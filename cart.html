@@ -4,86 +4,1025 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Tu carrito | Kasvy</title>
+    <title>Tu carrito en Kasvi</title>
 
+    <link rel="icon" type="image/png" href="images/kasvi-logo.png">
     <link rel="stylesheet" href="css/styles.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet"
     >
+
+    <style>
+        body.carrito-page {
+            margin: 0;
+            height: auto;
+            min-height: 100vh;
+            background: #faf8f7;
+            color: #35412c;
+        }
+
+        .carrito-page [hidden] {
+            display: none !important;
+        }
+
+        .carrito-header {
+            width: 90%;
+            max-width: 1280px;
+            margin: 24px auto;
+            padding: 12px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 4px 16px #35412c18;
+        }
+
+        .carrito-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #35412c;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 38px;
+            line-height: 1;
+            text-decoration: none;
+        }
+
+        .carrito-logo img {
+            width: 62px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .carrito-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .carrito-nav a {
+            color: #3e5946;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .carrito-nav a[aria-current="page"],
+        .carrito-nav a:hover {
+            color: #ad4768;
+        }
+
+        .carrito-intro {
+            padding: 40px 24px;
+            background: #f2e5e9;
+            text-align: center;
+        }
+
+        .carrito-eyebrow {
+            margin-bottom: 12px;
+            font-size: 11px;
+            letter-spacing: .15em;
+        }
+
+        .carrito-page h1,
+        .carrito-page h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 400;
+        }
+
+        .carrito-page h1 {
+            margin: 0 0 16px;
+            font-size: clamp(40px, 6vw, 66px);
+            line-height: 1.05;
+        }
+
+        .carrito-page h2 {
+            margin: 0 0 18px;
+            font-size: 34px;
+            line-height: 1.1;
+        }
+
+        .carrito-page em {
+            color: #ad4768;
+            font-style: normal;
+        }
+
+        .carrito-intro > p:last-child {
+            max-width: 600px;
+            margin: auto;
+            color: #626b62;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .pedido-main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 32px 24px 60px;
+        }
+
+        .pedido-pasos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 30px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pedido-pasos li {
+            padding: 10px 16px;
+            border: 1px solid #dce1d7;
+            border-radius: 25px;
+            background: white;
+            color: #626b62;
+            font-size: 12px;
+        }
+
+        .pedido-pasos li[aria-current="step"] {
+            background: #354b38;
+            border-color: #354b38;
+            color: white;
+        }
+
+        .pedido-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            align-items: start;
+            gap: 28px;
+        }
+
+        .pedido-productos {
+            display: grid;
+            gap: 16px;
+        }
+
+        .pedido-producto {
+            display: grid;
+            grid-template-columns: 110px minmax(0, 1fr);
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #e2e6dc;
+            border-radius: 22px;
+            background: white;
+        }
+
+        .pedido-producto img {
+            width: 110px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: #e8eee2;
+        }
+
+        .pedido-producto h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .pedido-unitario {
+            margin-bottom: 8px;
+            color: #626b62;
+            font-size: 12px;
+        }
+
+        .pedido-subtotal {
+            display: block;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        .pedido-controles {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pedido-controles button {
+            min-width: 38px;
+            min-height: 38px;
+            padding: 6px 10px;
+            border: 1px solid #dce1d7;
+            border-radius: 12px;
+            background: #faf8f7;
+            color: #35412c;
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .pedido-controles .pedido-eliminar {
+            border-color: transparent;
+            background: transparent;
+            color: #ad4768;
+            font-size: 12px;
+        }
+
+        .pedido-resumen {
+            position: sticky;
+            top: 24px;
+            padding: 28px;
+            border: 1px solid #dce1d7;
+            border-radius: 28px;
+            background: #e8eee2;
+        }
+
+        .pedido-resumen h2 {
+            font-size: 30px;
+        }
+
+        .pedido-fila {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 14px;
+            margin: 18px 0;
+            font-size: 13px;
+        }
+
+        .pedido-fila strong {
+            text-align: right;
+        }
+
+        .pedido-total {
+            padding-top: 18px;
+            border-top: 1px solid #cbd4c4;
+        }
+
+        .pedido-nota {
+            color: #626b62;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .pedido-boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 13px 20px;
+            border: 1px solid #354b38;
+            border-radius: 28px;
+            background: #354b38;
+            color: white;
+            font: inherit;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .pedido-boton:hover {
+            background: #263b29;
+        }
+
+        .pedido-boton:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .pedido-boton-secundario {
+            background: white;
+            color: #354b38;
+            border-color: #dce1d7;
+        }
+
+        .pedido-boton-secundario:hover {
+            background: #f2e5e9;
+        }
+
+        #continuar-pedido {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .pedido-volver {
+            display: inline-block;
+            margin-top: 22px;
+            color: #354b38;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .pedido-panel {
+            padding: 28px;
+            border: 1px solid #e2e6dc;
+            border-radius: 24px;
+            background: white;
+        }
+
+        .pedido-panel > p {
+            margin-bottom: 20px;
+            color: #626b62;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .pedido-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .pedido-campo {
+            display: grid;
+            gap: 8px;
+        }
+
+        .pedido-campo label {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .pedido-campo input,
+        .pedido-campo textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ccd5c7;
+            border-radius: 12px;
+            background: #faf8f7;
+            color: #35412c;
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .pedido-campo textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .pedido-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        #pedido-preview {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            background: #faf8f7;
+            color: #35412c;
+            font-size: 13px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .pedido-vacio {
+            padding: 45px 28px;
+            border: 1px dashed #ccd5c7;
+            border-radius: 24px;
+            background: white;
+            text-align: center;
+        }
+
+        .pedido-vacio p {
+            margin: 16px 0 24px;
+            color: #626b62;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .carrito-footer {
+            padding: 22px;
+            background: #f2e5e9;
+            color: #626b62;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .carrito-page a:focus-visible,
+        .carrito-page button:focus-visible,
+        .carrito-page input:focus-visible,
+        .carrito-page textarea:focus-visible {
+            outline: 3px solid #ad4768;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 850px) {
+            .pedido-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .pedido-resumen {
+                position: static;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .carrito-header {
+                flex-direction: column;
+                gap: 14px;
+                border-radius: 24px;
+            }
+
+            .carrito-nav {
+                justify-content: center;
+                gap: 12px 16px;
+            }
+
+            .pedido-main {
+                padding: 24px 16px 40px;
+            }
+
+            .pedido-producto {
+                grid-template-columns: 75px minmax(0, 1fr);
+                gap: 14px;
+                padding: 16px;
+            }
+
+            .pedido-producto img {
+                width: 75px;
+                height: 95px;
+            }
+
+            .pedido-panel {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
-<body>
-    <header class="site-header">
-        <a class="brand" href="index.html" aria-label="Kasvy, inicio">
-            Kasvy
+<body class="carrito-page">
+    <header class="carrito-header">
+        <a class="carrito-logo" href="index.html" aria-label="Kasvi, inicio">
+            <img
+                src="images/kasvi-logo.png"
+                alt=""
+                width="62"
+                height="50"
+            >
+            <span>Kasvi</span>
         </a>
 
-        <nav class="nav" aria-label="Navegación principal">
+        <nav class="carrito-nav" aria-label="Navegación principal">
             <a href="index.html">Inicio</a>
-            <a href="products.html">Tienda</a>
+            <a href="nosotros.html">Conócenos</a>
+            <a href="products.html">Productos</a>
+            <a href="contacto.html">Contacto</a>
 
-            <a
-                class="cart-link"
-                href="cart.html"
-                aria-label="Ver carrito"
-                aria-current="page"
-            >
-                <span class="cart-icon" aria-hidden="true">🛒</span>
+            <a href="cart.html" aria-current="page">
+                Carrito
                 <span id="cart-count" class="cart-count">0</span>
             </a>
         </nav>
     </header>
 
-    <main class="container" aria-labelledby="titulo-carrito">
-        <h1 id="titulo-carrito">Tu rincón verde empieza aquí</h1>
+    <main>
+        <section class="carrito-intro">
+            <p class="carrito-eyebrow">DALE VIDA A TU ESPACIO</p>
 
-        <p>
-            Revisa tus plantas, ajusta las cantidades
-            o elimina los productos que quieras cambiar.
-        </p>
+            <h1>Tu próximo rincón <em>empieza aquí</em></h1>
 
-        <div id="cart-summary" class="cart-summary" role="status">
-            <div>
-                <strong>Unidades:</strong>
-                <span id="total-items">0</span>
-            </div>
+            <p>
+                Revisa tu selección y prepara tu pedido.
+                Te acompañamos a coordinar los últimos detalles.
+            </p>
+        </section>
 
-            <div>
-                <strong>Total de productos:</strong>
-                $<span id="total-cost">0.00</span> MXN
+        <div class="pedido-main">
+            <ol class="pedido-pasos" aria-label="Pasos del pedido">
+                <li aria-current="step">1. Tu carrito</li>
+                <li>2. Tus datos</li>
+                <li>3. Revisar pedido</li>
+            </ol>
+
+            <p id="pedido-error" class="pedido-nota" role="alert"></p>
+
+            <div class="pedido-layout">
+                <div>
+                    <section id="paso-carrito" aria-label="Tu selección">
+                        <div
+                            id="pedido-productos"
+                            class="pedido-productos"
+                        ></div>
+
+                        <a class="pedido-volver" href="products.html">
+                            ← Seguir explorando
+                        </a>
+                    </section>
+
+                    <section
+                        id="paso-datos"
+                        class="pedido-panel"
+                        aria-labelledby="titulo-datos"
+                        hidden
+                    >
+                        <h2 id="titulo-datos" tabindex="-1">
+                            Hagamos espacio para <em>algo verde</em>
+                        </h2>
+
+                        <p>
+                            Déjanos tus datos para preparar el mensaje
+                            y consultar las opciones de entrega.
+                        </p>
+
+                        <form id="pedido-form" class="pedido-form">
+                            <div class="pedido-campo">
+                                <label for="pedido-nombre">Tu nombre *</label>
+
+                                <input
+                                    id="pedido-nombre"
+                                    name="nombre"
+                                    autocomplete="name"
+                                    maxlength="80"
+                                    required
+                                >
+                            </div>
+
+                            <div class="pedido-campo">
+                                <label for="pedido-telefono">
+                                    Teléfono de contacto *
+                                </label>
+
+                                <input
+                                    id="pedido-telefono"
+                                    name="telefono"
+                                    type="tel"
+                                    autocomplete="tel"
+                                    maxlength="25"
+                                    required
+                                >
+                            </div>
+
+                            <div class="pedido-campo">
+                                <label for="pedido-zona">
+                                    Municipio o zona de entrega *
+                                </label>
+
+                                <input
+                                    id="pedido-zona"
+                                    name="zona"
+                                    autocomplete="address-level2"
+                                    maxlength="100"
+                                    placeholder="Por ejemplo, Jojutla Centro"
+                                    required
+                                >
+                            </div>
+
+                            <div class="pedido-campo">
+                                <label for="pedido-notas">
+                                    Comentarios adicionales (opcional)
+                                </label>
+
+                                <textarea
+                                    id="pedido-notas"
+                                    name="notas"
+                                    maxlength="600"
+                                    placeholder="¿Es para regalo? ¿Tienes alguna duda?"
+                                ></textarea>
+                            </div>
+
+                            <p class="pedido-nota">
+                                Tus datos se incluirán en el mensaje de
+                                WhatsApp. No se guardan en este formulario.
+                            </p>
+
+                            <div class="pedido-acciones">
+                                <button
+                                    type="button"
+                                    class="pedido-boton pedido-boton-secundario"
+                                    id="volver-carrito"
+                                >
+                                    Volver al carrito
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="pedido-boton"
+                                >
+                                    Revisar mi pedido →
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section
+                        id="paso-revision"
+                        class="pedido-panel"
+                        aria-labelledby="titulo-revision"
+                        hidden
+                    >
+                        <h2 id="titulo-revision" tabindex="-1">
+                            Un último <em>vistazo</em>
+                        </h2>
+
+                        <p>
+                            Revisa tu selección y tus datos antes
+                            de continuar en WhatsApp.
+                        </p>
+
+                        <div id="pedido-preview"></div>
+
+                        <p class="pedido-nota">
+                            El costo de entrega, la disponibilidad y la
+                            forma de pago se confirman con Kasvi.
+                            Aquí no se realiza ningún cobro.
+                            Podrás revisar el mensaje en WhatsApp
+                            antes de enviarlo.
+                        </p>
+
+                        <div class="pedido-acciones">
+                            <button
+                                type="button"
+                                class="pedido-boton pedido-boton-secundario"
+                                id="editar-datos"
+                            >
+                                Editar datos
+                            </button>
+
+                            <a
+                                id="enviar-pedido"
+                                class="pedido-boton"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Abrir pedido en WhatsApp ↗
+                            </a>
+                        </div>
+                    </section>
+                </div>
+
+                <aside
+                    class="pedido-resumen"
+                    aria-labelledby="titulo-resumen"
+                >
+                    <p class="carrito-eyebrow">TU SELECCIÓN</p>
+
+                    <h2 id="titulo-resumen">Un espacio <em>con vida</em></h2>
+
+                    <div class="pedido-fila">
+                        <span>Unidades</span>
+                        <strong id="pedido-unidades">0</strong>
+                    </div>
+
+                    <div class="pedido-fila">
+                        <span>Entrega</span>
+                        <span>Por confirmar</span>
+                    </div>
+
+                    <div class="pedido-fila pedido-total">
+                        <span>Subtotal</span>
+                        <strong id="pedido-total">$0.00 MXN</strong>
+                    </div>
+
+                    <p class="pedido-nota">
+                        Subtotal de productos.
+                        Los gastos de entrega aún no están incluidos.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="continuar-pedido"
+                        class="pedido-boton"
+                        disabled
+                    >
+                        Continuar con mi pedido →
+                    </button>
+
+                    <p class="pedido-nota" style="margin-top:18px">
+                        Atención personal de Kasvi por medio de nuestras redes sociales<br>
+                    </p>
+                </aside>
             </div>
         </div>
-
-        <div id="cart-items" class="cart-items"></div>
-
-        <div class="cart-actions">
-            <a class="btn secondary" href="products.html">
-                Seguir explorando
-            </a>
-
-            <button
-                type="button"
-                id="checkout-btn"
-                class="btn primary"
-                disabled
-            >
-                Compra de demostración
-            </button>
-        </div>
-
-        <p style="margin-top: 24px; color: var(--texto-secundario);">
-            <small>
-                Precios
-            </small>
-        </p>
     </main>
 
+    <footer class="carrito-footer">
+        Kasvi Creamos espacios con vida.
+    </footer>
+
     <script src="js/store.js"></script>
-    <script src="js/scripts.js"></script>
+
+    <script>
+        (() => {
+            const obtener = id => document.getElementById(id);
+            const store = window.VQStore;
+            const acciones = window.VQActions;
+
+            if (!store) {
+                obtener("pedido-error").textContent =
+                    "No se pudo cargar el carrito. Revisa que js/store.js esté guardado.";
+                return;
+            }
+
+            if (!acciones) {
+                obtener("pedido-error").textContent =
+                    "No se pudieron cargar los controles del carrito.";
+                return;
+            }
+
+            const contenedor = obtener("pedido-productos");
+            const formulario = obtener("pedido-form");
+            const continuar = obtener("continuar-pedido");
+
+            const paneles = [
+                obtener("paso-carrito"),
+                obtener("paso-datos"),
+                obtener("paso-revision")
+            ];
+
+            let pasoActual = 0;
+
+            function dinero(cantidad) {
+                return new Intl.NumberFormat("es-MX", {
+                    style: "currency",
+                    currency: "MXN"
+                }).format(cantidad) + " MXN";
+            }
+
+            function productosActuales() {
+                return Object.values(store.getState());
+            }
+
+            function subtotalActual() {
+                return productosActuales().reduce(
+                    (total, producto) =>
+                        total + producto.price * producto.quantity,
+                    0
+                );
+            }
+
+            function mostrarPaso(numero) {
+                pasoActual = numero;
+
+                paneles.forEach((panel, indice) => {
+                    panel.hidden = indice !== numero;
+                });
+
+                document.querySelectorAll(".pedido-pasos li")
+                    .forEach((elemento, indice) => {
+                        if (indice === numero) {
+                            elemento.setAttribute("aria-current", "step");
+                        } else {
+                            elemento.removeAttribute("aria-current");
+                        }
+                    });
+
+                continuar.hidden = numero !== 0;
+
+                if (numero === 1) {
+                    obtener("titulo-datos").focus();
+                }
+
+                if (numero === 2) {
+                    obtener("titulo-revision").focus();
+                }
+            }
+
+            function crearBoton(texto, etiqueta, accion, id) {
+                const boton = document.createElement("button");
+
+                boton.type = "button";
+                boton.textContent = texto;
+                boton.setAttribute("aria-label", etiqueta);
+
+                if (accion === acciones.DEL_ITEM) {
+                    boton.className = "pedido-eliminar";
+                }
+
+                boton.addEventListener("click", () => {
+                    store.dispatch({
+                        type: accion,
+                        payload: { id }
+                    });
+                });
+
+                return boton;
+            }
+
+            function actualizar() {
+                const productos = productosActuales();
+
+                const unidades = productos.reduce(
+                    (total, producto) => total + producto.quantity,
+                    0
+                );
+
+                obtener("cart-count").textContent = unidades;
+                obtener("pedido-unidades").textContent = unidades;
+                obtener("pedido-total").textContent =
+                    dinero(subtotalActual());
+
+                continuar.disabled = productos.length === 0;
+                contenedor.replaceChildren();
+
+                if (productos.length === 0) {
+                    const vacio = document.createElement("div");
+                    vacio.className = "pedido-vacio";
+
+                    const titulo = document.createElement("h2");
+                    titulo.textContent =
+                        "Tu rincón verde aún está por comenzar";
+
+                    const texto = document.createElement("p");
+                    texto.textContent =
+                        "Encuentra una planta o un detalle que le dé vida a tu espacio.";
+
+                    const enlace = document.createElement("a");
+                    enlace.href = "products.html";
+                    enlace.className = "pedido-boton";
+                    enlace.textContent = "Explorar productos";
+
+                    vacio.append(titulo, texto, enlace);
+                    contenedor.append(vacio);
+                }
+
+                productos.forEach(producto => {
+                    const tarjeta = document.createElement("article");
+                    tarjeta.className = "pedido-producto";
+
+                    const imagen = document.createElement("img");
+                    imagen.alt = producto.name;
+
+                    imagen.src = producto.img
+                        ? producto.img
+                        : "images/kasvi-logo.png";
+
+                    imagen.addEventListener("error", () => {
+                        imagen.src = "images/kasvi-logo.png";
+                    }, { once: true });
+
+                    const contenido = document.createElement("div");
+
+                    const nombre = document.createElement("h3");
+                    nombre.textContent = producto.name;
+
+                    const precio = document.createElement("p");
+                    precio.className = "pedido-unitario";
+                    precio.textContent =
+                        dinero(producto.price) + " por unidad";
+
+                    const subtotal = document.createElement("strong");
+                    subtotal.className = "pedido-subtotal";
+
+                    subtotal.textContent = dinero(
+                        producto.price * producto.quantity
+                    );
+
+                    const controles = document.createElement("div");
+                    controles.className = "pedido-controles";
+
+                    const cantidad = document.createElement("span");
+                    cantidad.textContent = producto.quantity;
+
+                    cantidad.setAttribute(
+                        "aria-label",
+                        "Cantidad de " + producto.name
+                    );
+
+                    controles.append(
+                        crearBoton(
+                            "−",
+                            "Reducir cantidad de " + producto.name,
+                            acciones.DEC_ITEM,
+                            producto.id
+                        ),
+                        cantidad,
+                        crearBoton(
+                            "+",
+                            "Aumentar cantidad de " + producto.name,
+                            acciones.INC_ITEM,
+                            producto.id
+                        ),
+                        crearBoton(
+                            "Eliminar",
+                            "Eliminar " + producto.name,
+                            acciones.DEL_ITEM,
+                            producto.id
+                        )
+                    );
+
+                    contenido.append(
+                        nombre,
+                        precio,
+                        subtotal,
+                        controles
+                    );
+
+                    tarjeta.append(imagen, contenido);
+                    contenedor.append(tarjeta);
+                });
+
+                if (pasoActual !== 0) {
+                    mostrarPaso(0);
+                }
+            }
+
+            continuar.addEventListener("click", () => {
+                if (productosActuales().length > 0) {
+                    mostrarPaso(1);
+                }
+            });
+
+            obtener("volver-carrito").addEventListener("click", () => {
+                mostrarPaso(0);
+            });
+
+            obtener("editar-datos").addEventListener("click", () => {
+                mostrarPaso(1);
+            });
+
+            formulario.addEventListener("input", evento => {
+                const campo = evento.target;
+
+                if (typeof campo.setCustomValidity === "function") {
+                    campo.setCustomValidity("");
+                }
+            });
+
+            formulario.addEventListener("submit", evento => {
+                evento.preventDefault();
+
+                const nombre = obtener("pedido-nombre");
+                const telefono = obtener("pedido-telefono");
+                const zona = obtener("pedido-zona");
+                const notas = obtener("pedido-notas");
+
+                [nombre, telefono, zona].forEach(campo => {
+                    campo.setCustomValidity(
+                        campo.value.trim()
+                            ? ""
+                            : "Completa este campo."
+                    );
+                });
+
+                const digitos = telefono.value.replace(/\D/g, "");
+
+                if (digitos.length < 10) {
+                    telefono.setCustomValidity(
+                        "Escribe un teléfono de al menos 10 dígitos."
+                    );
+                }
+
+                if (!formulario.reportValidity()) return;
+
+                const productos = productosActuales();
+
+                if (productos.length === 0) {
+                    mostrarPaso(0);
+                    return;
+                }
+
+                const lineas = [
+                    "Hola, Kasvi. Quiero consultar este pedido.",
+                    "",
+                    "Nombre: " + nombre.value.trim(),
+                    "Teléfono: " + telefono.value.trim(),
+                    "Zona de entrega: " + zona.value.trim(),
+                    "",
+                    "Mi selección:"
+                ];
+
+                productos.forEach(producto => {
+                    lineas.push(
+                        producto.quantity + " × " +
+                        producto.name + ": " +
+                        dinero(producto.price * producto.quantity)
+                    );
+                });
+
+                lineas.push(
+                    "",
+                    "Subtotal de productos: " + dinero(subtotalActual()),
+                    "Entrega y forma de pago por confirmar."
+                );
+
+                if (notas.value.trim()) {
+                    lineas.push(
+                        "",
+                        "Comentarios: " + notas.value.trim()
+                    );
+                }
+
+                const mensaje = lineas.join("\n");
+
+                obtener("pedido-preview").textContent = mensaje;
+
+                obtener("enviar-pedido").href =
+                    "https://wa.me/527341291736?text=" +
+                    encodeURIComponent(mensaje);
+
+                mostrarPaso(2);
+            });
+
+            store.subscribe(actualizar);
+            actualizar();
+        })();
+    </script>
 </body>
 </html>
-
-

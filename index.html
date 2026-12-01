@@ -4,17 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Kasvi | Espacios con vida</title>
+    <title>Kasvi — Espacios con vida</title>
 
     <meta
         name="description"
-        content="Plantas y asesoría para dar vida a hogares, oficinas y negocios."
+        content="Plantas y asesoría para dar vida a hogares, oficinas y negocios en Morelos."
+    >
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/kasvi-logo.png"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="images/kasvi-logo.png"
     >
 
     <link rel="stylesheet" href="css/styles.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
 
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap"
@@ -22,7 +37,15 @@
     >
 
     <style>
-        /* Logo separado del fondo */
+        .kasvi-home .kasvi-header {
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            z-index: 20;
+        }
+
         .kasvi-home .kasvi-logo {
             display: inline-flex;
             align-items: center;
@@ -45,20 +68,88 @@
             object-fit: contain;
         }
 
-        .kasvi-home .kasvi-header {
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-        }
-
         .kasvi-home .kasvi-nav {
             display: flex;
             align-items: center;
             justify-content: flex-end;
             flex-wrap: wrap;
             gap: 24px;
+        }
+
+        .kasvi-home .kasvi-nav a {
+            transition: color .2s ease;
+        }
+
+        .kasvi-home .kasvi-nav a:hover {
+            color: #b75073;
+        }
+
+        .kasvi-home .kasvi-hero {
+            overflow: hidden;
+        }
+
+        .kasvi-home .kasvi-hero-text h1 {
+            animation: kasvi-florecer .9s ease-out both;
+        }
+
+        .kasvi-home .kasvi-hero-text > p {
+            animation: kasvi-florecer .9s .15s ease-out both;
+        }
+
+        .kasvi-home .kasvi-button {
+            animation: kasvi-florecer .9s .3s ease-out both;
+            transition:
+                background-color .2s ease,
+                color .2s ease,
+                box-shadow .2s ease;
+        }
+
+        .kasvi-home .kasvi-button:hover {
+            background-color: #354b38;
+            color: #fff;
+            box-shadow: 5px 5px 0 #d6b4bd;
+        }
+
+        .kasvi-home a:focus-visible {
+            outline: 3px solid #b75073;
+            outline-offset: 5px;
+        }
+
+        .inicio-whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 30;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 13px 20px;
+            border: 1px solid #ffffff50;
+            border-radius: 999px;
+            background: #354b38;
+            color: #fff;
+            box-shadow: 0 6px 22px #263b2926;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color .2s ease;
+        }
+
+        .inicio-whatsapp:hover {
+            background: #263b29;
+        }
+
+        @keyframes kasvi-florecer {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 700px) {
@@ -71,12 +162,32 @@
                 justify-content: center;
                 gap: 12px 18px;
             }
+
+            .kasvi-home .kasvi-hero {
+                padding-bottom: 100px;
+            }
+
+            .inicio-whatsapp {
+                right: 14px;
+                bottom: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kasvi-home .kasvi-hero-text h1,
+            .kasvi-home .kasvi-hero-text > p,
+            .kasvi-home .kasvi-button {
+                animation: none;
+            }
+
+            .kasvi-home a {
+                transition: none;
+            }
         }
     </style>
 </head>
 
 <body class="kasvi-home">
-
     <header class="kasvi-header">
         <a
             class="kasvi-logo"
@@ -93,14 +204,11 @@
         </a>
 
         <nav class="kasvi-nav" aria-label="Navegación principal">
-            <a href="index.html" aria-current="page">
-                Inicio
-            </a>
-<a href="nosotros.html">Conócenos</a>
-            <a href="products.html">
-                Productos
-            </a>
-<a href="contacto.html">Contacto</a>
+            <a href="index.html" aria-current="page">Inicio</a>
+            <a href="nosotros.html">Conócenos</a>
+            <a href="products.html">Productos</a>
+            <a href="contacto.html">Contacto</a>
+
             <a
                 class="kasvi-cart"
                 href="cart.html"
@@ -113,16 +221,17 @@
     </header>
 
     <main>
-        <section class="kasvi-hero" aria-labelledby="titulo-inicio">
+        <section
+            class="kasvi-hero"
+            aria-labelledby="titulo-inicio"
+        >
             <div class="kasvi-hero-text">
                 <h1 id="titulo-inicio">
                     Llena de vida tus<br>
                     rincones favoritos
                 </h1>
 
-                <p>
-                    Plantas y diseño para hogares y oficinas
-                </p>
+                <p>Plantas y diseño para hogares y oficinas</p>
 
                 <a class="kasvi-button" href="products.html">
                     Explorar plantas
@@ -131,9 +240,18 @@
         </section>
     </main>
 
+    <a
+        class="inicio-whatsapp"
+        href="https://wa.me/527341291736"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escribir a Kasvi por WhatsApp"
+    >
+        Hablemos por WhatsApp
+        <span aria-hidden="true">↗</span>
+    </a>
+
     <script src="js/store.js"></script>
     <script src="js/scripts.js"></script>
-
 </body>
 </html>
-

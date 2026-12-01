@@ -4,45 +4,78 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Conócenos | Kasvi</title>
+    <title>Conócenos Kasvi</title>
+
     <meta
         name="description"
-        content="Conoce Kasvi: plantas, complementos y asesoría para crear espacios con vida en Morelos."
+        content="Conoce Kasvi: plantas y asesoría en diseño, decoración y ambientación natural en Morelos."
     >
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="images/kasvi-logo.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet"
     >
 
     <style>
-        .nosotros-page {
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
             margin: 0;
             background: #faf8f7;
             color: #35412c;
+            font-family: "Poppins", sans-serif;
         }
 
-        .nosotros-header {
-            width: 90%;
-            max-width: 1280px;
+        h1, h2, h3, p, figure {
+            margin: 0;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #ad4768;
+            outline-offset: 5px;
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* Menú */
+
+        .cabecera {
+            width: min(1280px, 90%);
             margin: 24px auto;
             padding: 12px 26px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             gap: 24px;
             border-radius: 50px;
-            background: white;
+            background: #fff;
             box-shadow: 0 4px 16px #35412c18;
         }
 
-        .nosotros-logo {
+        .logo {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
             color: #35412c;
             font-family: "Cormorant Garamond", Georgia, serif;
             font-size: 38px;
@@ -50,308 +83,876 @@
             text-decoration: none;
         }
 
-        .nosotros-logo img {
+        .logo img {
             width: 62px;
             height: 50px;
             object-fit: contain;
         }
 
-        .nosotros-nav {
+        .menu {
             display: flex;
+            justify-content: flex-end;
             align-items: center;
             flex-wrap: wrap;
-            gap: 24px;
+            gap: 22px;
         }
 
-        .nosotros-nav a {
+        .menu a {
             color: #3e5946;
             font-size: 12px;
             text-decoration: none;
         }
 
-        .nosotros-nav a:hover,
-        .nosotros-nav a[aria-current="page"] {
-            color: #bd567d;
+        .menu a:hover,
+        .menu a[aria-current="page"] {
+            color: #ad4768;
         }
 
-        .nosotros-intro {
-            padding: 65px 24px;
-            background: #f2e5e9;
+        .cart-count {
+            display: inline-block;
+            min-width: 23px;
+            margin-left: 4px;
+            padding: 3px 7px;
+            border-radius: 20px;
+            background: #354b38;
+            color: #fff;
+            font-size: 11px;
             text-align: center;
         }
 
-        .nosotros-eyebrow {
-            margin-bottom: 14px;
-            font-size: 11px;
-            letter-spacing: 0.16em;
+        /* Tipografía y botones */
+
+        .eyebrow {
+            margin-bottom: 16px;
+            color: #68735d;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .16em;
+            line-height: 1.8;
+            text-transform: uppercase;
         }
 
-        .nosotros-page h1,
-        .nosotros-page h2 {
+        h2 {
             font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(34px, 4vw, 48px);
             font-weight: 400;
-            line-height: 1.05;
+            line-height: 1.1;
         }
 
-        .nosotros-page h1 {
-            margin-bottom: 20px;
-            font-size: clamp(44px, 6vw, 76px);
-        }
-
-        .nosotros-page h2 {
-            margin: 0 0 20px;
-            font-size: clamp(36px, 4vw, 52px);
-        }
-
-        .nosotros-page em {
+        em {
             color: #ad4768;
-            font-style: normal;
+            font-style: italic;
         }
 
-        .nosotros-intro > p:last-child {
-            max-width: 600px;
-            margin: auto;
-            color: #626b62;
-            font-size: 15px;
-        }
-
-        .nosotros-content {
-            max-width: 1120px;
-            margin: auto;
-            padding: 70px 24px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 55px;
-        }
-
-        .nosotros-copy p:not(.nosotros-eyebrow),
-        .nosotros-purpose p:not(.nosotros-eyebrow) {
+        .texto {
             color: #626b62;
             font-size: 14px;
-            line-height: 1.9;
+            line-height: 1.95;
         }
 
-        .nosotros-copy p + p {
-            margin-top: 16px;
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
         }
 
-        .nosotros-purpose {
-            padding: 36px;
-            border-radius: 55px 12px 55px 12px;
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 46px;
+            padding: 12px 22px;
+            border: 1px solid #354b38;
+            border-radius: 30px;
+            background: #354b38;
+            color: #fff;
+            font-size: 12px;
+            text-decoration: none;
+            transition: background-color .2s ease;
+        }
+
+        .boton:hover {
+            background: #263b29;
+        }
+
+        .boton-claro {
+            background: transparent;
+            border-color: #ccd6c3;
+            color: #354b38;
+        }
+
+        .boton-claro:hover {
             background: #e8eee2;
         }
 
-        .nosotros-values {
-            padding: 45px max(24px, calc((100% - 1072px) / 2));
-            background: #35412c;
-            color: white;
+        /* Portada */
+
+        .hero {
+            padding: 36px 0 60px;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at 90% 35%,
+                    #e8eee2,
+                    transparent 60%
+                ),
+                #faf8f7;
         }
 
-        .nosotros-values h2 {
-            margin-bottom: 32px;
-            font-size: 38px;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 50px;
         }
 
-        .nosotros-value-grid {
+        .hero h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(46px, 5vw, 68px);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -.025em;
+        }
+
+        .hero h1 em {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .hero .texto {
+            max-width: 430px;
+            margin-top: 24px;
+        }
+
+        .hero-visual {
+            min-width: 0;
+            padding: 16px 10px 20px;
+        }
+
+        .foto-circular {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1;
+            margin: auto;
+            padding: 13px;
+            border: 1px solid #b9c7ad;
+            border-radius: 50%;
+        }
+
+        .foto-circular::before {
+            content: "";
+            position: absolute;
+            inset: 22px -10px -10px 22px;
+            border-top-color: transparent;
+            border-right-color: transparent;
+            border-radius: 50%;
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+
+        .foto-circular > img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            background: #dce5d4;
+        }
+
+        .sello {
+            position: absolute;
+            right: -3px;
+            bottom: -10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 115px;
+            height: 115px;
+            padding: 12px;
+            border: 7px solid #faf8f7;
+            border-radius: 50%;
+            background: #efdce1;
+            text-align: center;
+        }
+
+        .sello img {
+            width: 40px;
+            height: 34px;
+            margin-bottom: 5px;
+            object-fit: contain;
+        }
+
+        .sello strong {
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .foto-nota {
+            margin-top: 28px;
+            color: #73796d;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* Identidad */
+
+        .identidad {
+            background: #354b38;
+            color: #fff;
+        }
+
+        .identidad-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 28px;
+            gap: 24px;
+            padding-top: 30px;
+            padding-bottom: 30px;
         }
 
-        .nosotros-value-grid h3 {
-            margin-bottom: 10px;
-            color: #f0d2dd;
-            font-size: 14px;
+        .identidad article {
+            padding-left: 16px;
+            border-left: 1px solid #ffffff35;
+        }
+
+        .identidad h3 {
+            margin-bottom: 7px;
+            color: #efdce1;
+            font-size: 13px;
             font-weight: 500;
         }
 
-        .nosotros-value-grid p {
-            color: #e2e7dc;
+        .identidad p {
+            color: #e1e7dc;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* Nosotros y propósito */
+
+        .historia {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: start;
+            gap: 60px;
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .historia h2 {
+            margin-bottom: 24px;
+        }
+
+        .historia .texto + .texto {
+            margin-top: 18px;
+        }
+
+        .proposito {
+            padding: 38px 32px;
+            border-radius: 50px 12px 50px 12px;
+            background: #f2e5e9;
+        }
+
+        .proposito .eyebrow {
+            color: #92536a;
+        }
+
+        .hoja {
+            width: 42px;
+            height: 57px;
+            margin-bottom: 24px;
+            border: 1px solid #ad4768;
+            border-radius: 90% 0 90% 0;
+            transform: rotate(15deg);
+        }
+
+        /* Servicios */
+
+        .servicios {
+            padding: 60px 0;
+            background: #e8eee2;
+        }
+
+        .seccion-heading {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: end;
+            gap: 50px;
+            margin-bottom: 32px;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .servicio {
+            padding: 28px;
+            border: 1px solid #ccd6c3;
+            border-radius: 24px;
+            background: #fafcf7;
+            transition: transform .25s ease;
+        }
+
+        .numero {
+            display: block;
+            margin-bottom: 18px;
+            color: #ad4768;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 36px;
+        }
+
+        .servicio h3 {
+            margin-bottom: 15px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 28px;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .servicio p {
+            color: #626b62;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .servicio a {
+            display: inline-block;
+            margin-top: 22px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #b9c7ad;
+            color: #354b38;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        /* Referencias visuales */
+
+        .inspiracion {
+            padding-top: 70px;
+            padding-bottom: 65px;
+        }
+
+        .inspiracion > h2 {
+            margin-bottom: 18px;
+        }
+
+        .inspiracion > .texto {
+            max-width: 650px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .ambiente {
+            overflow: hidden;
+            border: 1px solid #e2e6dc;
+            border-radius: 24px;
+            background: #fff;
+        }
+
+        .ambiente-foto {
+            height: 300px;
+            overflow: hidden;
+            background: #e8eee2;
+        }
+
+        .ambiente-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .5s ease;
+        }
+
+        .ambiente figcaption {
+            padding: 24px;
+        }
+
+        .ambiente h3 {
+            margin-bottom: 10px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 29px;
+            font-weight: 500;
+        }
+
+        .ambiente p {
+            color: #626b62;
             font-size: 12px;
             line-height: 1.8;
         }
 
-        .nosotros-close {
-            padding: 60px 24px;
-            text-align: center;
+        .creditos {
+            margin-top: 18px;
+            color: #73796d;
+            font-size: 10px;
+            line-height: 1.9;
         }
 
-        .nosotros-close p {
-            margin-bottom: 25px;
+        .creditos a {
             color: #626b62;
-            font-size: 14px;
+            text-underline-offset: 3px;
         }
 
-        .nosotros-close a {
-            display: inline-block;
-            padding: 13px 28px;
-            border-radius: 30px;
-            background: #35412c;
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-        }
+        /* Cierre */
 
-        .nosotros-close a:hover {
-            background: #263b29;
-        }
-
-        .nosotros-footer {
-            padding: 22px;
+        .cierre {
+            padding: 60px 24px;
             background: #f2e5e9;
             text-align: center;
+        }
+
+        .cierre h2 {
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .cierre .texto {
+            max-width: 570px;
+            margin: auto;
+        }
+
+        .cierre .acciones {
+            justify-content: center;
+        }
+
+        footer {
+            padding: 24px;
             color: #626b62;
+            text-align: center;
             font-size: 11px;
         }
 
-        @media (max-width: 700px) {
-            .nosotros-header {
-                flex-direction: column;
-                border-radius: 24px;
-                gap: 14px;
+        .entrada {
+            animation: aparecer .8s ease both;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
             }
 
-            .nosotros-nav {
-                justify-content: center;
-                gap: 14px;
-            }
-
-            .nosotros-content {
-                grid-template-columns: 1fr;
-                padding: 45px 24px;
-                gap: 30px;
-            }
-
-            .nosotros-value-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        @media (max-width: 400px) {
-            .nosotros-value-grid {
+        @media (hover: hover) {
+            .servicio:hover {
+                transform: translateY(-4px);
+            }
+
+            .ambiente:hover img {
+                transform: scale(1.035);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                gap: 28px;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .historia {
+                gap: 30px;
+            }
+
+            .servicios-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .cabecera {
+                flex-direction: column;
+                gap: 14px;
+                border-radius: 24px;
+            }
+
+            .menu {
+                justify-content: center;
+                gap: 12px 16px;
+            }
+
+            .hero {
+                padding-top: 20px;
+                padding-bottom: 35px;
+            }
+
+            .hero-grid,
+            .historia,
+            .seccion-heading,
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: clamp(43px, 10vw, 60px);
+            }
+
+            .hero .texto {
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            .hero .acciones {
+                justify-content: center;
+            }
+
+            .foto-circular {
+                max-width: 340px;
+            }
+
+            .identidad-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px 16px;
+            }
+
+            .historia,
+            .inspiracion {
+                padding-top: 45px;
+                padding-bottom: 45px;
+            }
+
+            .proposito {
+                padding: 30px 26px;
+            }
+
+            .seccion-heading {
+                gap: 22px;
+            }
+
+            .ambiente-foto {
+                height: 280px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
 </head>
 
-<body class="nosotros-page">
-    <header class="nosotros-header">
-        <a class="nosotros-logo" href="index.html" aria-label="Kasvi, inicio">
-            <img src="images/kasvi-logo.png" alt="" width="62" height="50">
+<body>
+    <header class="cabecera">
+        <a class="logo" href="index.html" aria-label="Kasvi, inicio">
+            <img src="images/kasvi-logo.png" alt="">
             <span>Kasvi</span>
         </a>
 
-        <nav class="nosotros-nav" aria-label="Navegación principal">
+        <nav class="menu" aria-label="Navegación principal">
             <a href="index.html">Inicio</a>
             <a href="nosotros.html" aria-current="page">Conócenos</a>
             <a href="products.html">Productos</a>
+            <a href="contacto.html">Contacto</a>
+
             <a href="cart.html">
-                Carrito <span id="cart-count" class="cart-count">0</span>
+                Carrito
+                <span id="cart-count" class="cart-count">0</span>
             </a>
         </nav>
     </header>
 
     <main>
-        <section class="nosotros-intro" aria-labelledby="titulo-nosotros">
-            <p class="nosotros-eyebrow">CONOCE KASVI</p>
+        <section class="hero" aria-labelledby="titulo-nosotros">
+            <div class="wrap hero-grid">
+                <div class="hero-copy entrada">
+                    <p class="eyebrow">
+                        KASVI  NATURALEZA Y DISEÑO EN MORELOS
+                    </p>
 
-            <h1 id="titulo-nosotros">
-                Más que plantas,<br>
-                <em>espacios con vida</em>
-            </h1>
+                    <h1 id="titulo-nosotros">
+                        Más que plantas,
+                        <em>creamos espacios con vida.</em>
+                    </h1>
 
-            <p>
-                Naturaleza, diseño y acompañamiento para transformar
-                los lugares que forman parte de tu historia.
-            </p>
-        </section>
+                    <p class="texto">
+                        Plantas y diseño para hogares y oficinas.
+                        La naturaleza también es parte de tu historia.
+                    </p>
 
-        <section class="nosotros-content" aria-label="Quiénes somos y propósito">
-            <div class="nosotros-copy">
-                <p class="nosotros-eyebrow">QUIÉNES SOMOS</p>
+                    <div class="acciones">
+                        <a class="boton" href="contacto.html">
+                            Cuéntanos tu idea ↗
+                        </a>
 
-                <h2>Acerca de <em>nosotros</em></h2>
+                        <a class="boton boton-claro" href="#acerca">
+                            Conoce Kasvi ↓
+                        </a>
+                    </div>
+                </div>
 
-                <p>
-                    En Kasvi creemos en el poder de la naturaleza para
-                    transformar espacios y mejorar la vida de las personas.
-                    Somos una propuesta morelense dedicada a la venta de
-                    plantas y complementos, así como a la asesoría para
-                    integrar elementos naturales en hogares, oficinas
-                    y negocios.
-                </p>
+                <div class="hero-visual entrada">
+                    <figure class="foto-circular">
+                        <img
+                            src="https://images.unsplash.com/photo-1641816482139-c04a5fe29b90?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                            alt="Referencia de plantas en maceta dentro de un invernadero"
+                            fetchpriority="high"
+                        >
 
-                <p>
-                    Nuestra propuesta reúne productos, orientación de cuidado
-                    y diseño de espacios. Queremos acompañarte desde la
-                    elección de tus plantas para que encuentres opciones
-                    acordes con tu entorno y tus necesidades.
-                </p>
-            </div>
-
-            <div class="nosotros-purpose">
-                <p class="nosotros-eyebrow">NUESTRO PROPÓSITO</p>
-
-                <h2>Naturaleza <em>que inspira</em></h2>
-
-                <p>
-                    Queremos ser una opción preferida en Morelos para
-                    quienes buscan integrar la naturaleza en sus espacios,
-                    ofreciendo productos y servicios que aporten bienestar,
-                    estética y un estilo de vida más sustentable.
-                </p>
+                        <div class="sello">
+                            <img src="images/kasvi-logo.png" alt="">
+                            <strong>Espacios<br>con vida</strong>
+                        </div>
+                    </figure>
+                </div>
             </div>
         </section>
 
-        <section class="nosotros-values" aria-labelledby="titulo-propuesta">
-            <h2 id="titulo-propuesta">Lo que queremos ofrecerte</h2>
-
-            <div class="nosotros-value-grid">
+        <section class="identidad" aria-label="La propuesta de Kasvi">
+            <div class="wrap identidad-grid">
                 <article>
                     <h3>Plantas de calidad</h3>
-                    <p>
-                        Selección cuidadosa para que encuentres una opción
-                        adecuada para tu espacio.
-                    </p>
+                    <p>Seleccionadas con cuidado.</p>
                 </article>
 
                 <article>
                     <h3>Asesoría personalizada</h3>
-                    <p>
-                        Orientación para elegir tus plantas y conocer
-                        sus necesidades de cuidado.
-                    </p>
+                    <p>Te acompañamos a integrar la naturaleza.</p>
                 </article>
 
                 <article>
                     <h3>Espacios con vida</h3>
-                    <p>
-                        Diseño y ambientación natural para hogares,
-                        oficinas y negocios.
-                    </p>
+                    <p>Diseño y ambientación natural.</p>
                 </article>
 
                 <article>
                     <h3>Compromiso local</h3>
-                    <p>
-                        Una propuesta que busca impulsar el crecimiento
-                        de Morelos.
-                    </p>
+                    <p>Impulsamos el crecimiento de Morelos.</p>
                 </article>
             </div>
         </section>
 
-        <section class="nosotros-close">
-            <h2>Tu espacio también puede <em>florecer</em></h2>
-            <p>Encuentra tu siguiente detalle verde en nuestro catálogo.</p>
-            <a href="products.html">Explorar plantas</a>
+        <section
+            id="acerca"
+            class="wrap historia"
+            aria-labelledby="titulo-acerca"
+        >
+            <div>
+                <p class="eyebrow">ACERCA DE NOSOTROS</p>
+
+                <h2 id="titulo-acerca">
+                    La naturaleza también<br>
+                    es parte de <em>tu historia.</em>
+                </h2>
+
+                <p class="texto">
+                    En Kasvi creemos en el poder de la naturaleza para
+                    transformar espacios y mejorar la vida de las personas.
+                </p>
+
+                <p class="texto">
+                    Somos una empresa morelense dedicada a la venta de
+                    plantas y a la prestación de servicios de asesoría
+                    especializada en ambientalismo, orientados al diseño,
+                    decoración y acondicionamiento de viviendas, oficinas
+                    y negocios mediante elementos naturales.
+                </p>
+
+                <div class="acciones">
+                    <a class="boton boton-claro" href="products.html">
+                        Plantas y complementos ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="proposito" aria-labelledby="titulo-proposito">
+                <div class="hoja" aria-hidden="true"></div>
+
+                <p class="eyebrow">NUESTRO PROPÓSITO</p>
+
+                <h2 id="titulo-proposito">
+                    Naturaleza<br>
+                    <em>que inspira.</em>
+                </h2>
+
+                <p class="texto">
+                    Queremos ser la opción preferida en Morelos para
+                    quienes buscan integrar la naturaleza en sus espacios,
+                    ofreciendo productos y servicios que aporten bienestar,
+                    estética y un estilo de vida más sustentable.
+                </p>
+            </aside>
+        </section>
+
+        <section class="servicios" aria-labelledby="titulo-servicios">
+            <div class="wrap">
+                <div class="seccion-heading">
+                    <div>
+                        <p class="eyebrow">
+                            DISEÑO Y AMBIENTACIÓN NATURAL
+                        </p>
+
+                        <h2 id="titulo-servicios">
+                            Tu espacio,<br>
+                            <em>con naturaleza.</em>
+                        </h2>
+                    </div>
+
+                    <p class="texto">
+                        Ofrecemos asesoría personalizada, diseño,
+                        mantenimiento y ambientación de espacios con plantas,
+                        adaptándonos a tus necesidades y estilos de vida.
+                    </p>
+                </div>
+
+                <div class="servicios-grid">
+                    <article class="servicio">
+                        <span class="numero" aria-hidden="true">01</span>
+
+                        <h3>Diseño botánico residencial</h3>
+
+                        <p>
+                            Asesoría para integrar elementos naturales
+                            en el diseño y la decoración de tu vivienda.
+                        </p>
+
+                        <a href="contacto.html">
+                            Consultar para mi hogar ↗
+                        </a>
+                    </article>
+
+                    <article class="servicio">
+                        <span class="numero" aria-hidden="true">02</span>
+
+                        <h3>Espacios corporativos</h3>
+
+                        <p>
+                            Diseño y mantenimiento de espacios corporativos
+                            mediante plantas y elementos naturales.
+                        </p>
+
+                        <a href="contacto.html">
+                            Consultar para mi oficina ↗
+                        </a>
+                    </article>
+
+                    <article class="servicio">
+                        <span class="numero" aria-hidden="true">03</span>
+
+                        <h3>Ambientación comercial</h3>
+
+                        <p>
+                            Ambientación y acondicionamiento de negocios
+                            para integrar la naturaleza en sus espacios.
+                        </p>
+
+                        <a href="contacto.html">
+                            Consultar para mi negocio ↗
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="wrap inspiracion"
+            aria-labelledby="titulo-inspiracion"
+        >
+            <p class="eyebrow">INSPIRACIÓN NATURAL</p>
+
+            <h2 id="titulo-inspiracion">
+                Imagina la naturaleza<br>
+                en <em>tus espacios.</em>
+            </h2>
+
+            <div class="galeria">
+                <figure class="ambiente">
+                    <div class="ambiente-foto">
+                        <img
+                            src="https://images.unsplash.com/photo-1758718035858-f61532c54d66?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                            alt="Referencia de un escritorio en casa con plantas y repisas"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        <h3>Un rincón para ti</h3>
+
+                        <p>
+                            Plantas, objetos y elementos naturales
+                            conviviendo en un espacio cotidiano.
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <figure class="ambiente">
+                    <div class="ambiente-foto">
+                        <img
+                            src="https://images.unsplash.com/photo-1763306934305-39de4bbf19d9?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                            alt="Referencia de un interior de trabajo con plantas y mobiliario"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        <h3>Naturaleza que acompaña</h3>
+
+                        <p>
+                            Una referencia de cómo el follaje puede
+                            formar parte de la ambientación interior.
+                        </p>
+                    </figcaption>
+                </figure>
+            </div>
+
+        </section>
+
+        <section class="cierre" aria-labelledby="titulo-cierre">
+            <p class="eyebrow">
+                LA NATURALEZA TAMBIÉN ES PARTE DE TU HISTORIA
+            </p>
+
+            <h2 id="titulo-cierre">
+                ¿Listo para transformar<br>
+                <em>tu espacio?</em>
+            </h2>
+
+            <p class="texto">
+                Cuéntanos tu proyecto, duda o solicitud.
+                En Kasvi queremos ayudarte a crear entornos
+                más verdes y llenos de vida.
+            </p>
+
+            <div class="acciones">
+                <a class="boton" href="contacto.html">
+                    Cuéntanos tu idea ↗
+                </a>
+
+                <a class="boton boton-claro" href="products.html">
+                    Explorar productos
+                </a>
+            </div>
         </section>
     </main>
 
-    <footer class="nosotros-footer">
-        Kasvi 
+    <footer>
+        Kasvi "Creamos espacios con vida"
     </footer>
 
     <script src="js/store.js"></script>
